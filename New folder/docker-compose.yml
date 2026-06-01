@@ -1,0 +1,100 @@
+services:
+
+  # ─────────────────────────────────────────────
+  #  Landing page  →  http://localhost:3010
+  # ─────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "3010:80"
+    volumes:
+      - ./portfolio/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./portfolio/nginx/index.html:/usr/share/nginx/html/index.html:ro
+    depends_on:
+      - calculator
+      - ssr-demo
+      - restaurant
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────
+  #  App 1: Kalkulator  →  http://localhost:3011
+  # ─────────────────────────────────────────────
+  calculator:
+    build:
+      context: ./calc-thing-idk
+    ports:
+      - "3011:3000"
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────
+  #  App 2: Server-side rendering  →  http://localhost:3012
+  # ─────────────────────────────────────────────
+  postgres-ssr:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: mydatabase
+    volumes:
+      - ssr-db:/var/lib/postgresql/data
+      - ./serverside-rendering/test.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ssr-demo:
+    build:
+      context: ./serverside-rendering
+    ports:
+      - "3012:3000"
+    depends_on:
+      postgres-ssr:
+        condition: service_healthy
+    restart: unless-stopped
+    environment:
+      PGUSER: postgres
+      PGPASSWORD: mysecretpassword
+      PGHOST: postgres-ssr
+      PGPORT: 5432
+      PGDATABASE: mydatabase
+
+  # ─────────────────────────────────────────────
+  #  App 3: Restaurant Tangen Torv  →  http://localhost:3013
+  # ─────────────────────────────────────────────
+  postgres-restaurant:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tangen_torv
+    volumes:
+      - restaurant-db:/var/lib/postgresql/data
+      - ./Fullstack/case-fullstack-testing/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  restaurant:
+    build:
+      context: ./Fullstack/case-fullstack-testing
+    ports:
+      - "3013:3001"
+    depends_on:
+      postgres-restaurant:
+        condition: service_healthy
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres-restaurant:5432/tangen_torv
+      PORT: 3001
+      NODE_ENV: production
+      ADMIN_PASSWORD: admin123
+
+volumes:
+  ssr-db:
+  restaurant-db:

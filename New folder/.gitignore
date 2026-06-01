@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Docker named volumes (managed by Docker, not git)
+portfolio/volumes/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

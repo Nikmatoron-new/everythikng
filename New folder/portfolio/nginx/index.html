@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prosjekt Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f172a;
+      --surface:   #1e293b;
+      --border:    #334155;
+      --muted:     #64748b;
+      --text:      #e2e8f0;
+      --subtext:   #94a3b8;
+
+      --c1:        #6366f1;  /* calculator – indigo */
+      --c2:        #10b981;  /* ssr demo   – emerald */
+      --c3:        #f59e0b;  /* restaurant – amber */
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* ── Header ─────────────────────────────── */
+    header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--subtext);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── Stack badges ────────────────────────── */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.78rem;
+      color: var(--subtext);
+      font-weight: 500;
+    }
+
+    /* ── Cards grid ──────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+
+    .card-1 { border-top: 3px solid var(--c1); }
+    .card-2 { border-top: 3px solid var(--c2); }
+    .card-3 { border-top: 3px solid var(--c3); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .card-num {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .card-1 .card-num { background: #312e81; color: var(--c1); }
+    .card-2 .card-num { background: #064e3b; color: var(--c2); }
+    .card-3 .card-num { background: #78350f; color: var(--c3); }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .card-1 h2 { color: #a5b4fc; }
+    .card-2 h2 { color: #6ee7b7; }
+    .card-3 h2 { color: #fcd34d; }
+
+    .card-desc {
+      color: var(--subtext);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    /* ── Feature list ────────────────────────── */
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .features li {
+      font-size: 0.82rem;
+      color: var(--subtext);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .features li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .card-1 .features li::before { background: var(--c1); }
+    .card-2 .features li::before { background: var(--c2); }
+    .card-3 .features li::before { background: var(--c3); }
+
+    /* ── Tech pills ──────────────────────────── */
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .card-1 .pill { background: #1e1b4b; color: #a5b4fc; border: 1px solid #3730a3; }
+    .card-2 .pill { background: #022c22; color: #6ee7b7; border: 1px solid #065f46; }
+    .card-3 .pill { background: #431407; color: #fcd34d; border: 1px solid #92400e; }
+
+    /* ── CTA button ──────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.1s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover  { opacity: 0.85; }
+    .btn:active { transform: scale(0.97); }
+
+    .card-1 .btn { background: var(--c1); color: #fff; }
+    .card-2 .btn { background: var(--c2); color: #fff; }
+    .card-3 .btn { background: var(--c3); color: #0f172a; }
+
+    .btn-arrow { font-size: 1rem; }
+
+    /* ── Port info ───────────────────────────── */
+    .port-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin-top: auto;
+    }
+
+    /* ── Architecture section ────────────────── */
+    .arch-section {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .arch-section h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--subtext);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .arch-row:last-child { border-bottom: none; }
+
+    .arch-port {
+      font-family: 'Consolas', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-width: 100px;
+      color: var(--text);
+    }
+
+    .arch-arrow {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .arch-label {
+      font-size: 0.88rem;
+      color: var(--subtext);
+      flex: 1;
+    }
+
+    .arch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ──────────────────────────────── */
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Prosjekt Portfolio</h1>
+  <p>Tre fullstack-applikasjoner bygget med Node.js, Express og PostgreSQL — kjørende i Docker.</p>
+  <div class="badges">
+    <span class="badge">Node.js</span>
+    <span class="badge">Express</span>
+    <span class="badge">PostgreSQL</span>
+    <span class="badge">Docker Compose</span>
+    <span class="badge">nginx</span>
+    <span class="badge">REST API</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ CARDS ═════════════════════════════ -->
+<div class="grid">
+
+  <!-- Card 1: Calculator -->
+  <div class="card card-1">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <h2>Web Kalkulator</h2>
+    </div>
+    <p class="card-desc">
+      Tre klassiske algoritmer — Fakultet, FizzBuzz og Fibonacci — implementert i ren JavaScript
+      med interaktivt brukergrensesnitt og en referansetabell for tall 1–100.
+    </p>
+    <ul class="features">
+      <li>Fakultet (n!) med BigInt-støtte for store tall</li>
+      <li>FizzBuzz med farge-kodet tabell</li>
+      <li>Fibonacci-sekvens (iterativ O(n))</li>
+      <li>ES-moduler (import/export) i nettleseren</li>
+      <li>Unit-tester med Node.js innebygd test-runner</li>
+    </ul>
+    <div class="tech-pills">
+      <span class="pill">Vanilla JS</span>
+      <span class="pill">ES Modules</span>
+      <span class="pill">Node.js</span>
+      <span class="pill">HTTP Server</span>
+    </div>
+    <a class="btn" href="http://localhost:3011" target="_blank">
+      Åpne kalkulator <span class="btn-arrow">→</span>
+    </a>
+    <div class="port-info">localhost:3011</div>
+  </div>
+
+  <!-- Card 2: SSR Demo -->
+  <div class="card card-2">
+    <div class="card-header">
+      <div class="card-num">2</div>
+      <h2>Server-Side Rendering</h2>
+    </div>
+    <p class="card-desc">
+      Demonstrasjon av server-side rendering med Express og PostgreSQL. Serveren bygger HTML
+      dynamisk fra databasespørringer og eksponerer både HTML- og JSON-endepunkter.
+    </p>
+    <ul class="features">
+      <li>Dynamisk HTML generert fra databasedata</li>
+      <li>REST API med JSON-respons</li>
+      <li>Many-to-many relasjon (skuespillere ↔ filmer)</li>
+      <li>PostgreSQL med pg-driver</li>
+      <li>Statiske HTML-filer servert fra /public</li>
+    </ul>
+    <div class="tech-pills">
+      <span class="pill">Express</span>
+      <span class="pill">PostgreSQL</span>
+      <span class="pill">pg</span>
+      <span class="pill">SSR</span>
+    </div>
+    <a class="btn" href="http://localhost:3012" target="_blank">
+      Åpne SSR demo <span class="btn-arrow">→</span>
+    </a>
+    <div class="port-info">localhost:3012</div>
+  </div>
+
+  <!-- Card 3: Restaurant -->
+  <div class="card card-3">
+    <div class="card-header">
+      <div class="card-num">3</div>
+      <h2>Tangen Torv Restaurant</h2>
+    </div>
+    <p class="card-desc">
+      Fullstack bookingsystem for en restaurant. Kunder kan se menyen, sjekke ledige bord og
+      legge inn bestillinger. Admins kan administrere og oppdatere bestillingsstatus.
+    </p>
+    <ul class="features">
+      <li>Menyhåndtering med kategorier og priser</li>
+      <li>Bordsøk basert på dato, tid og antall gjester</li>
+      <li>Bestillingssystem for bord og takeaway</li>
+      <li>Admin-panel med passordbeskyttelse</li>
+      <li>CORS-aktivert REST API</li>
+    </ul>
+    <div class="tech-pills">
+      <span class="pill">Express</span>
+      <span class="pill">PostgreSQL</span>
+      <span class="pill">postgres.js</span>
+      <span class="pill">CORS</span>
+      <span class="pill">dotenv</span>
+    </div>
+    <a class="btn" href="http://localhost:3013" target="_blank">
+      Åpne restaurant <span class="btn-arrow">→</span>
+    </a>
+    <div class="port-info">localhost:3013</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════ ARCHITECTURE ═════════════════════ -->
+<section class="arch-section">
+  <h2>Docker-oppsett</h2>
+  <div class="arch-box">
+    <div class="arch-row">
+      <div class="arch-dot" style="background:#94a3b8"></div>
+      <span class="arch-port">:3010</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-label">nginx — denne siden (landing page)</span>
+    </div>
+    <div class="arch-row">
+      <div class="arch-dot" style="background:var(--c1)"></div>
+      <span class="arch-port">:3011</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-label">calculator — Node.js statisk server</span>
+    </div>
+    <div class="arch-row">
+      <div class="arch-dot" style="background:var(--c2)"></div>
+      <span class="arch-port">:3012</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-label">ssr-demo — Express + postgres-ssr (PostgreSQL 15)</span>
+    </div>
+    <div class="arch-row">
+      <div class="arch-dot" style="background:var(--c3)"></div>
+      <span class="arch-port">:3013</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-label">restaurant — Express + postgres-restaurant (PostgreSQL 16)</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Start alt med: <code style="background:var(--surface);padding:0.2rem 0.5rem;border-radius:0.3rem;font-size:0.85rem;">docker compose up --build</code>
+  &nbsp;·&nbsp; 5 containere · 2 databaser · 3 applikasjoner · porter 3010–3013
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+CREATE TABLE elev (
+        id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        navn VARCHAR(100) NOT NULL,
+        klasse_id INTEGER NOT NULL
+    );
+
+CREATE TABLE klasse (
+         id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+         navn VARCHAR(100) NOT NULL
+    );
